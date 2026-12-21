@@ -6,12 +6,13 @@ Writes the single judged line to /output/entry.txt and prints it.
 import os
 
 LINE = (
-    "Please, five more minutes — my dream just promoted me, and if I "
-    "wake up now I go back to being your unpaid employee."
+    "Five more minutes — in my dream I just got promoted, got a corner "
+    "office, and HR said waking up counts as resigning without notice."
 )
 
 
 def main():
+    assert "\n" not in LINE and len(LINE) <= 200
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
